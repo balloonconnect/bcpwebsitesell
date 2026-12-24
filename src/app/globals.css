@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 5rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  /* iOS zooms the page when a focused field is under 16px — keep every field at 16px */
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: hidden;
+    overflow-x: clip;
+    line-height: 1.55;
+  }
+  body.no-scroll {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+  :focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 3px;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+@layer components {
+  /* Buttons — ink by default, burgundy accent on hover (matches reference .btn) */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[4px] border border-ink bg-ink px-7 text-[13px] uppercase tracking-label text-paper transition-colors duration-300 ease-soft hover:border-accent hover:bg-accent active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40;
+  }
+  .btn-accent {
+    @apply inline-flex min-h-[56px] items-center justify-center gap-2.5 rounded-[4px] border border-accent bg-accent px-9 text-[15px] uppercase tracking-label text-paper transition-colors duration-300 ease-soft hover:border-ink hover:bg-ink active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2.5 rounded-[4px] border border-ink px-7 text-[13px] uppercase tracking-label transition-colors duration-300 hover:bg-ink hover:text-paper active:scale-[0.98];
+  }
+  /* rotated-square marker with a soft pulse */
+  .diamond {
+    @apply relative inline-block h-[0.45em] w-[0.45em] shrink-0 rotate-45 rounded-[1px] bg-flame;
+  }
+  .diamond-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: diamond-pulse 2.8s ease-out infinite;
+  }
+  .btn-primary:hover .diamond {
+    @apply bg-paper;
+  }
+  .link-underline {
+    @apply bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 ease-soft hover:bg-[length:100%_1px];
+  }
+  .link-line {
+    @apply border-b border-current pb-0.5 text-[13px] uppercase tracking-label transition-colors hover:text-accent;
+  }
+  .field {
+    @apply w-full border-b border-line bg-transparent py-3 text-[15px] outline-none transition-colors placeholder:text-mute/60 focus:border-ink;
+  }
+  .field-box {
+    @apply h-14 w-full rounded-[4px] border border-line bg-paper px-4 text-[16px] outline-none transition-colors placeholder:text-mute focus:border-ink;
+  }
+  .field[aria-invalid="true"],
+  .field-box[aria-invalid="true"] {
+    @apply border-flame-strong;
+  }
+  .label {
+    @apply text-[11px] uppercase tracking-label text-mute;
+  }
+  .eyebrow {
+    @apply text-[13px] uppercase tracking-label text-mute;
+  }
+  .display-xl {
+    font-size: clamp(3.5rem, 1.75rem + 7.778vw, 8.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .display-l {
+    font-size: clamp(2.75rem, 1.667rem + 4.815vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .display-m {
+    font-size: clamp(2.125rem, 1.5rem + 2.778vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .lead {
+    font-size: clamp(1.312rem, 1.125rem + 0.8333vw, 1.875rem);
+    line-height: 1.3;
+  }
+  .prose-page p {
+    @apply mt-4 text-[15px] leading-relaxed text-mute;
+  }
+  .prose-page h2 {
+    @apply mt-12 font-display text-3xl;
+  }
+}
+
+@keyframes diamond-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* Artwall edge treatment: stacked blur layers masked toward the edges + white vignette */
+.edge-blur {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(var(--b));
+  -webkit-backdrop-filter: blur(var(--b));
+  -webkit-mask-image: linear-gradient(to right, #000 0, transparent var(--w), transparent calc(100% - var(--w)), #000 100%),
+    linear-gradient(to bottom, #000 0, transparent var(--h), transparent calc(100% - var(--h)), #000 100%);
+  mask-image: linear-gradient(to right, #000 0, transparent var(--w), transparent calc(100% - var(--w)), #000 100%),
+    linear-gradient(to bottom, #000 0, transparent var(--h), transparent calc(100% - var(--h)), #000 100%);
+}
+.edge-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(75% 70% at 50% 50%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.28) 85%, rgba(255, 255, 255, 0.5));
+}
+
+/* Phones: no backdrop-filter (too costly while the wall moves) — a static white fade instead */
+.edge-vignette-lite {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.92)),
+    radial-gradient(75% 70% at 50% 50%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, 0.4) 82%, rgba(255, 255, 255, 0.7));
+}
+
+/* Wordmark letter drop-in */
+.logo-letter {
+  display: inline-block;
+  transform: translateY(0.6em) rotate(10deg);
+  opacity: 0;
+}
+.is-revealed .logo-letter {
+  transform: none;
+  opacity: 1;
+  transition: transform 0.8s var(--ease), opacity 0.4s var(--ease);
+  transition-delay: calc(0.08s + var(--i) * 28ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .logo-letter {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Burger attention ring (phones/tablets) — loops continuously while the menu is closed */
+.menu-hint-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1px solid currentColor;
+  pointer-events: none;
+  animation: menu-hint 2.6s ease-out infinite;
+}
+@keyframes menu-hint {
+  0% { transform: scale(0.8); opacity: 0.55; }
+  60%, 100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-hint-ring { display: none; }
+}
+
+/* Tamil script: taller glyphs and no wide letter-spacing, so nothing is clipped by tight display leading */
+html[lang="ta"] body { line-height: 1.7; }
+html[lang="ta"] .font-display,
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3 { line-height: 1.3 !important; letter-spacing: 0 !important; }
+html[lang="ta"] .tracking-label,
+html[lang="ta"] .eyebrow,
+html[lang="ta"] .label { letter-spacing: 0.02em !important; text-transform: none; }
+
+/* ── Camera snap on the home title: viewfinder focuses in, then a flash fires (repeats every 5s) ── */
+.snap-frame { position: relative; isolation: isolate; }
+.snap-corner { position: absolute; width: 22px; height: 22px; border: 0 solid currentColor; opacity: 0; pointer-events: none; animation: snap-focus 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards; }
+.snap-corner.tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; --dx: 18px; --dy: 18px; }
+.snap-corner.tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; --dx: -18px; --dy: 18px; }
+.snap-corner.bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; --dx: 18px; --dy: -18px; }
+.snap-corner.br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; --dx: -18px; --dy: -18px; }
+.snap-flash { position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: radial-gradient(circle at 50% 45%, #fff 0%, rgba(255, 255, 255, 0.95) 45%, rgba(255, 255, 255, 0) 100%); opacity: 0; pointer-events: none; animation: snap-flash 5s ease-out 0.9s infinite; }
+.snap-rec { position: absolute; top: 14px; right: 40px; width: 8px; height: 8px; border-radius: 9999px; background: #e5532d; opacity: 0; animation: snap-rec 5s ease-out 0.9s infinite; pointer-events: none; }
+@keyframes snap-focus {
+  0% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.6); }
+  60% { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0.85; transform: translate(0, 0) scale(1); }
+}
+@keyframes snap-flash {
+  0%, 100% { opacity: 0; }
+  1% { opacity: 1; }
+  4% { opacity: 0.55; }
+  9% { opacity: 0; }
+}
+@keyframes snap-rec {
+  0%, 12%, 100% { opacity: 0; }
+  1%, 4% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap-flash, .snap-rec { animation: none; opacity: 0; }
+  .snap-corner { animation: none; opacity: 0.85; }
+}
