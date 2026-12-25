@@ -13,7 +13,7 @@ With no settings supplied, the site is identical to BCP's (all 20 pages compared
 | Database | `supabase/migrations/0001_studio_core.sql` | Studios, members and roles, orders, payments, expenses, invoices, favourites, audit log. Row level security, plan limits enforced in the database. |
 | Feature logic | `src/lib/studio/features/` | Balance reminders, GST invoice and PDF, booking board, income vs expenses, staff roles, referrals, review requests, client favourites, backup and restore checks. |
 
-All of the feature logic is covered by `npm run test:unit` (38 tests, including the SQL run on an in-memory Postgres).
+All of the feature logic is covered by `npm run test:unit` (42 tests, including the SQL run on an in-memory Postgres).
 
 ## What is not built yet
 
