@@ -1,25 +1,27 @@
+import { studio } from "@/lib/studio/config";
+
 // Site-wide business details (shown across the site). Edit here to change them everywhere.
 
 export const site = {
-  artist: "Balloon Connect Photography",
-  tagline: "Photography by Vignesh Kannan",
-  announcement: "Weddings · Maternity · Baby · Celebrations — book your photoshoot on WhatsApp.",
+  artist: studio.name,
+  tagline: studio.tagline,
+  announcement: studio.announcement,
   // Contact details
-  phone: "+91 70942 95334",
-  whatsapp: "917094295334",
-  email: "balloonconnectcbe@gmail.com",
+  phone: studio.phone,
+  whatsapp: studio.whatsapp,
+  email: studio.email,
   /** Printed on quotations and invoices. */
-  address: "Coimbatore, Tamil Nadu",
-  /** MSME (Udyam) registration — shown on the site, quotations, invoices, WhatsApp messages and emails. */
-  msme: "UDYAM-TN-03-0160318",
-  instagram: "https://www.instagram.com/balloon_connect_photography/",
-  instagramHandle: "@balloon_connect_photography",
-  /** Cities BCP shoots in. */
-  serviceAreas: ["All over Tamil Nadu", "Bangalore"],
+  address: studio.address,
+  /** Registration line (for example Udyam) shown on the site, quotations, invoices, WhatsApp messages and emails. */
+  msme: studio.msme,
+  instagram: studio.instagram,
+  instagramHandle: studio.instagramHandle,
+  /** Cities the studio shoots in. */
+  serviceAreas: studio.serviceAreas,
   /** Same, as a sentence fragment. */
-  serviceText: "all over Tamil Nadu and Bangalore",
-  /** Public address of the site; used for SEO (canonical, sitemap, share previews). Change when a custom domain is added. */
-  url: "https://bcpwebsite-two.vercel.app",
+  serviceText: studio.serviceAreas.join(" and ").replace(/^All over/, "all over"),
+  /** Public address of the site; used for SEO (canonical, sitemap, share previews). */
+  url: studio.url,
 };
 
 export const footerLinks = [
@@ -28,6 +30,6 @@ export const footerLinks = [
 ];
 
 /** Contact links */
-export const waLink = (text = "Hi Balloon Connect Photography, I'd like to know more.") =>
+export const waLink = (text = `Hi ${studio.name}, I'd like to know more.`) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const telLink = `tel:${site.phone.replace(/\s/g, "")}`;

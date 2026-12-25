@@ -1,12 +1,14 @@
+import { studio } from "@/lib/studio/config";
+
 /** Customer portal API — talks to the same Google Apps Script backend as the BCP Photo Delivery Portal.
  *  These values are public (they are visible on the payment portal too); nothing here is a secret. */
 export const PORTAL = {
-  apiUrl: process.env.NEXT_PUBLIC_PORTAL_API_URL || "https://script.google.com/macros/s/AKfycbzJBwYYtakqoNDD2MazNwtqD8vTAbmyK6Eh77B5oXAF1CqEg9cQwFnWtnhu_ntTJxOr/exec",
-  upiId: "7094295334@okbizaxis",
-  payee: "Balloon Connect Photography",
-  qrImage: "/brand/upi-qr.png",
-  /** The BCP Photo Delivery Portal, where customers upload payment proof. */
-  proofUrl: process.env.NEXT_PUBLIC_PROOF_URL || "https://bcppaymemt.vercel.app/",
+  apiUrl: process.env.NEXT_PUBLIC_PORTAL_API_URL || studio.backend.apiUrl,
+  upiId: studio.upi.id,
+  payee: studio.upi.payee,
+  qrImage: studio.upi.qrImage,
+  /** The Photo Delivery Portal, where customers upload payment proof. */
+  proofUrl: process.env.NEXT_PUBLIC_PROOF_URL || studio.backend.proofUrl,
 };
 
 export type OrderStatus = "NOT_SUBMITTED" | "PENDING" | "NEEDS_CORRECTION" | "PARTIALLY_PAID" | "APPROVED";

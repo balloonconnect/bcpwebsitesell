@@ -20,37 +20,30 @@ import { LangProvider, T } from "@/lib/i18n";
 import FloatingChat from "@/components/chat/FloatingChat";
 import Analytics from "@/components/Analytics";
 import { site } from "@/data/catalog";
+import { studio } from "@/lib/studio/config";
 
-const TITLE = "Balloon Connect Photography — Wedding, Maternity & Baby Photographers All Over Tamil Nadu & Bangalore";
+const TITLE = studio.seo.title || `${studio.name} — Photographers ${site.serviceText}`;
 const DESCRIPTION =
-  "Balloon Connect Photography captures weddings, engagements, maternity, baby shower, newborn, kids and family celebrations all over Tamil Nadu and Bangalore. View our work, build a custom package and book on WhatsApp.";
+  studio.seo.description || `${studio.name} photographs weddings, maternity, baby and family celebrations ${site.serviceText}. View our work, build a custom package and book on WhatsApp.`;
+const LOGO = studio.logo || "/brand/bcp-logo-512.png";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: TITLE, template: "%s — Balloon Connect Photography" },
+  title: { default: TITLE, template: `%s — ${studio.name}` },
   description: DESCRIPTION,
-  applicationName: "Balloon Connect Photography",
+  applicationName: studio.name,
   alternates: { canonical: "./" },
-  keywords: [
-    "wedding photographer Coimbatore",
-    "maternity photoshoot Coimbatore",
-    "baby photoshoot Tiruppur",
-    "wedding photographer Tamil Nadu",
-    "wedding photography Bangalore",
-    "candid photography",
-    "baby shower photography",
-    "photography packages",
-  ],
+  keywords: studio.seo.keywords,
   openGraph: {
     type: "website",
-    siteName: "Balloon Connect Photography",
+    siteName: studio.name,
     locale: "en_IN",
     title: TITLE,
     description: DESCRIPTION,
     url: "/",
-    images: [{ url: "/brand/bcp-logo-512.png", width: 512, height: 512, alt: "Balloon Connect Photography" }],
+    images: [{ url: LOGO, width: 512, height: 512, alt: studio.name }],
   },
-  twitter: { card: "summary", title: TITLE, description: DESCRIPTION, images: ["/brand/bcp-logo-512.png"] },
+  twitter: { card: "summary", title: TITLE, description: DESCRIPTION, images: [LOGO] },
 };
 
 export const viewport: Viewport = { themeColor: "#FFFFFF", width: "device-width", initialScale: 1 };
@@ -59,15 +52,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    name: "Balloon Connect Photography",
+    name: studio.name,
     description: DESCRIPTION,
     url: site.url,
-    image: `${site.url}/brand/bcp-logo-512.png`,
-    logo: `${site.url}/brand/bcp-logo-512.png`,
+    image: `${site.url}${LOGO}`,
+    logo: `${site.url}${LOGO}`,
     telephone: site.phone,
     email: site.email,
     sameAs: [site.instagram],
-    areaServed: [{ "@type": "State", name: "Tamil Nadu" }, { "@type": "City", name: "Bangalore" }],
+    areaServed: (studio.seo.areaServed.length ? studio.seo.areaServed : studio.serviceAreas.map((name) => ({ type: "Place", name }))).map((a) => ({ "@type": a.type, name: a.name })),
     knowsAbout: ["Wedding photography", "Maternity photography", "Baby and kids photography", "Baby shower photography", "Wedding films", "Photo albums"],
   };
   return (

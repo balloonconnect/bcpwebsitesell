@@ -10,6 +10,7 @@ const viewports = [
 
 export default defineConfig({
   testDir: "./tests",
+  testIgnore: "**/unit/**", // unit tests run with vitest (npm run test:unit)
   timeout: 45_000,
   fullyParallel: true,
   reporter: [["list"]],
