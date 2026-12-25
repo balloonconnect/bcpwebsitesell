@@ -14,6 +14,7 @@ export const DEFAULT_STUDIO: StudioSettings = {
   address: "Coimbatore, Tamil Nadu",
   gstin: "",
   msme: "UDYAM-TN-03-0160318",
+  reviewUrl: "",
   instagram: "https://www.instagram.com/balloon_connect_photography/",
   instagramHandle: "@balloon_connect_photography",
   serviceAreas: ["All over Tamil Nadu", "Bangalore"],

@@ -43,6 +43,8 @@ export type StudioSettings = {
   /** Registration line (for example Udyam) shown on quotations and invoices. */
   msme: string;
   instagram: string;
+  /** Link customers open to leave a Google review; used by the review request message. */
+  reviewUrl: string;
   instagramHandle: string;
   serviceAreas: string[];
   /** Public address of the site; used for SEO and share previews. */

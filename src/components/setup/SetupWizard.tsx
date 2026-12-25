@@ -11,7 +11,7 @@ const STORE = "studio-setup-v1";
 /** A blank studio: the defaults of the first studio are for BCP only, so a new studio starts empty. */
 const BLANK: StudioSettings = {
   ...DEFAULT_STUDIO, slug: "", name: "", ownerName: "", tagline: "", announcement: "", phone: "", whatsapp: "91", email: "", address: "",
-  gstin: "", msme: "", instagram: "", instagramHandle: "", serviceAreas: [], url: "https://", logo: "", plan: "studio",
+  gstin: "", msme: "", reviewUrl: "", instagram: "", instagramHandle: "", serviceAreas: [], url: "https://", logo: "", plan: "studio",
   seo: { title: "", description: "", keywords: [], areaServed: [] }, upi: { id: "", payee: "", qrImage: "/brand/upi-qr.png" },
   backend: { apiUrl: "", proofUrl: "" }, invoice: { prefix: "", gstRate: 0, stateCode: "33", nextNumber: 1 },
 };
@@ -79,6 +79,7 @@ export default function SetupWizard() {
           <Field id="serviceAreas" label="Places you shoot in (comma separated)"><input className={field} value={d.areas} onChange={(e) => setD((x) => ({ ...x, areas: e.target.value }))} /></Field>
           <Field id="url" label="Site address"><input className={field} value={d.s.url} onChange={(e) => set({ url: e.target.value.trim() })} /></Field>
           <Field id="instagram" label="Instagram profile link (optional)"><input className={field} value={d.s.instagram} onChange={(e) => set({ instagram: e.target.value.trim(), instagramHandle: "@" + (e.target.value.match(/instagram\.com\/([\w.]+)/)?.[1] || "") })} /></Field>
+          <Field id="reviewUrl" label="Google review link (optional)"><input className={field} value={d.s.reviewUrl} onChange={(e) => set({ reviewUrl: e.target.value.trim() })} /></Field>
           <Field id="upi.id" label="UPI ID"><input className={field} value={d.s.upi.id} onChange={(e) => set({ upi: { ...d.s.upi, id: e.target.value.trim() } })} /></Field>
           <Field id="upi.payee" label="Name shown when customers pay"><input className={field} value={d.s.upi.payee} onChange={(e) => set({ upi: { ...d.s.upi, payee: e.target.value } })} /></Field>
           <Field id="gstin" label="GSTIN (leave blank if not registered)"><input className={field} value={d.s.gstin} onChange={(e) => set({ gstin: e.target.value.toUpperCase().trim() })} /></Field>

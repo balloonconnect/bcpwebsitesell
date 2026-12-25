@@ -74,3 +74,8 @@ export function nextPlan(id: PlanId): PlanId | undefined {
   if (id === "trial") return "studio";
   return i >= 0 && i < PLAN_ORDER.length - 1 ? PLAN_ORDER[i + 1] : undefined;
 }
+
+/** The cheapest yearly plan that includes a feature, for the "upgrade to unlock" message. */
+export function cheapestPlanWith(feature: FeatureId): PlanId | undefined {
+  return PLAN_ORDER.find((p) => PLANS[p].features.includes(feature));
+}

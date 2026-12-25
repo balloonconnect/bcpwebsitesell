@@ -15,12 +15,24 @@ With no settings supplied, the site is identical to BCP's (all 20 pages compared
 
 All of the feature logic is covered by `npm run test:unit` (42 tests, including the SQL run on an in-memory Postgres).
 
+## Phase 2: studio admin at /studio
+
+Migration `0002_orders_payments_team.sql` moves orders, payments and the team into the database, with the rules enforced there (not only in the screens): one verified UTR per studio, no overpaying an order, bookings move one step forward at a time, plan limits, and the last owner cannot be removed.
+
+`/studio` is the new admin app. Tabs: Bookings board, Payments (approve or reject proofs, record cash), Money (income against expenses), Reminders (balance and review requests as WhatsApp links), Invoices (GST invoice or receipt as PDF), Team (invite, remove), Plan and backup. Tabs a plan does not include show which plan unlocks them.
+
+Open `/studio/?demo` to try it with sample data (`?demo=editor` or `?demo=frontdesk` for other roles). Demo data is in memory and nothing is saved. With `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` set, the same screens run on the real database, with email-code sign-in.
+
+To start a studio on a new Supabase project: run `0001`, then `0002`, then fill in and run `supabase/seed-studio.sql`.
+
 ## What is not built yet
 
-- The admin screens still talk to the Google Apps Script backend. The new logic is not wired into the admin panel or customer portal yet.
-- No Supabase project is connected. The migration has only been run on a throwaway in-memory database.
-- Hosted multi-studio mode (studio found by web address) needs the front end to call `studio_for_host` and a Supabase client.
-- Sending messages (WhatsApp, email) is not automated; reminders produce the text and a `wa.me` link.
+- No Supabase project is connected. Both migrations have only run on a throwaway in-memory Postgres, and the live API layer is only type-checked, so expect small fixes on the first real run.
+- The old `/admin` panel and the customer payment portal still use the Google Apps Script backend. They are not yet moved to the new database functions.
+- Hosted multi-studio mode (studio found by web address) needs the front end to call `studio_for_host`.
+- Messages (WhatsApp, email) are not sent automatically; reminders give the text and a `wa.me` link.
+- Restoring from a backup file is not automated; the file can be checked for validity.
+- Prices, grace period, referral rewards and GST checks are proposals to confirm.
 - Payments by card, e-sign contracts and a mobile app are later work.
 
 ## Two ways to run a studio

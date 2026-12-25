@@ -18,6 +18,7 @@ export function validateStudio(s: StudioSettings): Problem[] {
   if (s.upi.payee.trim().length < 2) bad("upi.payee", "Enter the name shown to customers when they pay.");
   if (!/^https:\/\/[^\s/]+\.[^\s/]+/.test(s.url)) bad("url", "Enter the site address starting with https://.");
   if (s.instagram && !/^https:\/\/(www\.)?instagram\.com\/[\w.]+\/?$/.test(s.instagram)) bad("instagram", "Use the full Instagram profile link.");
+  if (s.reviewUrl && !/^https:\/\/\S+$/.test(s.reviewUrl)) bad("reviewUrl", "Use the full link starting with https://.");
   if (s.gstin && !/^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(s.gstin.toUpperCase())) bad("gstin", "GSTIN has 15 characters, for example 33ABCDE1234F1Z5.");
   if (![0, 5, 12, 18, 28].includes(s.invoice.gstRate)) bad("invoice.gstRate", "GST rate must be 0, 5, 12, 18 or 28.");
   if (s.invoice.gstRate > 0 && !s.gstin) bad("gstin", "Enter the GSTIN to charge GST, or set the GST rate to 0.");
